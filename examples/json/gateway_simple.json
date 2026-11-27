@@ -1,0 +1,145 @@
+{
+  "ProjectInfo": [
+    {
+      "PrjDir": ".",
+      "Name": "CanGateway",
+      "Realtime": "preempt-rt",
+      "Language": "c"
+    },
+    {
+      "MasterIndex": 0,
+      "SlaveNum": 1,
+      "DomainNum": 1
+    },
+    {
+      "DC": false,
+      "DCRefClock": 0,
+      "UseMasterTime": false
+    }
+  ],
+  "SlaveInfo": [
+    {
+      "Family": 0,
+      "alias": 0,
+      "pos": 0,
+      "copies": 1,
+      "vid": "0x00000ABC",
+      "proCode": "0x00001001",
+      "name": "CanGateway"
+    }
+  ],
+  "PDOMap": [
+    {
+      "Family": 0,
+      "Profile": 0,
+      "RxPDO": [
+        {
+          "index": "0x1600",
+          "name": "CAN TX",
+          "sm": 2,
+          "entries": [
+            {
+              "index": "0x7000",
+              "subIndex": "1",
+              "dType": "UDINT",
+              "name": "TxCanId",
+              "bitLength": 32,
+              "tableData": {
+                "id": 0
+              }
+            },
+            {
+              "index": "0x7000",
+              "subIndex": "2",
+              "dType": "USINT",
+              "name": "TxDlc",
+              "bitLength": 8,
+              "tableData": {
+                "id": 1
+              }
+            },
+            {
+              "index": "0x7000",
+              "subIndex": "3",
+              "dType": "ULINT",
+              "name": "TxData",
+              "bitLength": 64,
+              "tableData": {
+                "id": 2
+              }
+            },
+            {
+              "index": "0x7000",
+              "subIndex": "4",
+              "dType": "UINT",
+              "name": "TxSeq",
+              "bitLength": 16,
+              "tableData": {
+                "id": 3
+              }
+            }
+          ]
+        }
+      ],
+      "TxPDO": [
+        {
+          "index": "0x1A00",
+          "name": "CAN RX",
+          "sm": 3,
+          "entries": [
+            {
+              "index": "0x6000",
+              "subIndex": "1",
+              "dType": "UDINT",
+              "name": "RxCanId",
+              "bitLength": 32,
+              "tableData": {
+                "id": 0
+              }
+            },
+            {
+              "index": "0x6000",
+              "subIndex": "2",
+              "dType": "USINT",
+              "name": "RxDlc",
+              "bitLength": 8,
+              "tableData": {
+                "id": 1
+              }
+            },
+            {
+              "index": "0x6000",
+              "subIndex": "3",
+              "dType": "ULINT",
+              "name": "RxData",
+              "bitLength": 64,
+              "tableData": {
+                "id": 2
+              }
+            },
+            {
+              "index": "0x6000",
+              "subIndex": "4",
+              "dType": "UINT",
+              "name": "RxSeq",
+              "bitLength": 16,
+              "tableData": {
+                "id": 3
+              }
+            },
+            {
+              "index": "0x6000",
+              "subIndex": "5",
+              "dType": "UINT",
+              "name": "ErrCount",
+              "bitLength": 16,
+              "tableData": {
+                "id": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<EtherCATInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="EtherCATInfo.xsd" Version="1.6">
+  <Vendor>
+    <Id>#x00000ABC</Id>
+    <Name>Example Vendor</Name>
+  </Vendor>
+  <Descriptions>
+    <Groups><Group><Type>Drive</Type><Name>Drives</Name></Group></Groups>
+    <Devices>
+      <Device Physics="YY">
+        <Type ProductCode="#x00002002" RevisionNo="#x00010000">ServoDrive-2</Type>
+        <Name LcId="1033"><![CDATA[Servo Drive 2-axis (CoE)]]></Name>
+        <GroupType>Drive</GroupType>
+        <Profile>
+          <ProfileNo>402</ProfileNo>
+          <AddInfo>2</AddInfo>
+        </Profile>
+        <Fmmu>Outputs</Fmmu>
+        <Fmmu>Inputs</Fmmu>
+        <Fmmu>MBoxState</Fmmu>
+        <Sm MinSize="64" MaxSize="512" DefaultSize="512" StartAddress="#x1000" ControlByte="#x26" Enable="1">MBoxOut</Sm>
+        <Sm MinSize="64" MaxSize="512" DefaultSize="512" StartAddress="#x1200" ControlByte="#x22" Enable="1">MBoxIn</Sm>
+        <Sm StartAddress="#x1400" ControlByte="#x64" Enable="1">Outputs</Sm>
+        <Sm StartAddress="#x1600" ControlByte="#x20" Enable="1">Inputs</Sm>
+        <RxPdo Sm="2" Fixed="0">
+          <Index>#x1600</Index>
+          <Name>Outputs axis 1</Name>
+          <Exclude>#x1601</Exclude>
+          <Entry><Index>#x6040</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Controlword</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x607A</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Target position</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x60FF</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Target velocity</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x6060</Index><SubIndex>0</SubIndex><BitLen>8</BitLen><Name>Modes of operation</Name><DataType>SINT</DataType></Entry>
+          <Entry><Index>#x0</Index><BitLen>8</BitLen></Entry>
+        </RxPdo>
+        <RxPdo Sm="2" Fixed="1">
+          <Index>#x1610</Index>
+          <Name>Outputs axis 2</Name>
+          <Entry><Index>#x6840</Index><SubIndex>#x00</SubIndex><BitLen>16</BitLen><Name>Controlword</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x687A</Index><SubIndex>#x00</SubIndex><BitLen>32</BitLen><Name>Target position</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x70B0</Index><SubIndex>#x01</SubIndex><BitLen>1</BitLen><Name>Brake release</Name><DataType>BOOL</DataType></Entry>
+          <Entry><Index>#x0</Index><BitLen>15</BitLen></Entry>
+        </RxPdo>
+        <TxPdo Sm="3" Fixed="0">
+          <Index>#x1A00</Index>
+          <Name>Inputs axis 1</Name>
+          <Entry><Index>#x6041</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Statusword</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x6064</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Position actual value</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x606C</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Velocity actual value</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x6077</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Torque actual value</Name><DataType>INT</DataType></Entry>
+          <Entry><Index>#x6061</Index><SubIndex>0</SubIndex><BitLen>8</BitLen><Name>Modes of operation display</Name><DataType>SINT</DataType></Entry>
+          <Entry><Index>#x603F</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Error code</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x0</Index><BitLen>8</BitLen></Entry>
+        </TxPdo>
+        <TxPdo Sm="3" Fixed="1">
+          <Index>#x1A10</Index>
+          <Name>Inputs axis 2 and IO</Name>
+          <Entry><Index>#x6841</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Statusword</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x6864</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Position actual value</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x60FD</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Digital inputs</Name><DataType>UDINT</DataType></Entry>
+          <Entry><Index>#x2001</Index><SubIndex>1</SubIndex><BitLen>1</BitLen><Name>Limit switch +</Name><DataType>BOOL</DataType></Entry>
+          <Entry><Index>#x2001</Index><SubIndex>2</SubIndex><BitLen>1</BitLen><Name>Limit switch -</Name><DataType>BOOL</DataType></Entry>
+          <Entry><Index>#x0</Index><BitLen>6</BitLen></Entry>
+          <Entry><Index>#x2002</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>DC bus voltage</Name><DataType>REAL</DataType></Entry>
+        </TxPdo>
+        <Mailbox DataLinkLayer="1"><CoE SdoInfo="1" PdoAssign="1" PdoConfig="1"/></Mailbox>
+        <Dc>
+          <OpMode><Name>DC</Name><Desc>DC-Synchron</Desc><AssignActivate>#x300</AssignActivate><CycleTimeSync0 Factor="1">0</CycleTimeSync0></OpMode>
+        </Dc>
+      </Device>
+    </Devices>
+  </Descriptions>
+</EtherCATInfo>

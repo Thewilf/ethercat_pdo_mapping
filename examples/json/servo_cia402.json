@@ -1,0 +1,300 @@
+{
+  "ProjectInfo": [
+    {
+      "PrjDir": ".",
+      "Name": "Servo_Drive_2_axis_CoE",
+      "Realtime": "preempt-rt",
+      "Language": "c"
+    },
+    {
+      "MasterIndex": 0,
+      "SlaveNum": 1,
+      "DomainNum": 1
+    },
+    {
+      "DC": true,
+      "DCRefClock": 0,
+      "UseMasterTime": false
+    }
+  ],
+  "SlaveInfo": [
+    {
+      "Family": 0,
+      "alias": 0,
+      "pos": 0,
+      "copies": 1,
+      "vid": "0x00000ABC",
+      "proCode": "0x00002002",
+      "name": "Servo Drive 2-axis (CoE)",
+      "dcAssignActivate": "0x0300"
+    }
+  ],
+  "PDOMap": [
+    {
+      "Family": 0,
+      "Profile": 402,
+      "RxPDO": [
+        {
+          "index": "0x1600",
+          "name": "Outputs axis 1",
+          "sm": 2,
+          "entries": [
+            {
+              "index": "0x6040",
+              "subIndex": "0",
+              "dType": "UINT",
+              "name": "Controlword",
+              "bitLength": 16,
+              "tableData": {
+                "id": 0
+              }
+            },
+            {
+              "index": "0x607A",
+              "subIndex": "0",
+              "dType": "DINT",
+              "name": "Target position",
+              "bitLength": 32,
+              "tableData": {
+                "id": 1
+              }
+            },
+            {
+              "index": "0x60FF",
+              "subIndex": "0",
+              "dType": "DINT",
+              "name": "Target velocity",
+              "bitLength": 32,
+              "tableData": {
+                "id": 2
+              }
+            },
+            {
+              "index": "0x6060",
+              "subIndex": "0",
+              "dType": "SINT",
+              "name": "Modes of operation",
+              "bitLength": 8,
+              "tableData": {
+                "id": 3
+              }
+            },
+            {
+              "index": "0x0000",
+              "subIndex": "0",
+              "dType": "",
+              "name": "",
+              "bitLength": 8,
+              "tableData": {
+                "id": 4
+              }
+            }
+          ]
+        },
+        {
+          "index": "0x1610",
+          "name": "Outputs axis 2",
+          "sm": 2,
+          "entries": [
+            {
+              "index": "0x6840",
+              "subIndex": "0",
+              "dType": "UINT",
+              "name": "Controlword",
+              "bitLength": 16,
+              "tableData": {
+                "id": 0
+              }
+            },
+            {
+              "index": "0x687A",
+              "subIndex": "0",
+              "dType": "DINT",
+              "name": "Target position",
+              "bitLength": 32,
+              "tableData": {
+                "id": 1
+              }
+            },
+            {
+              "index": "0x70B0",
+              "subIndex": "1",
+              "dType": "BOOL",
+              "name": "Brake release",
+              "bitLength": 1,
+              "tableData": {
+                "id": 2
+              }
+            },
+            {
+              "index": "0x0000",
+              "subIndex": "0",
+              "dType": "",
+              "name": "",
+              "bitLength": 15,
+              "tableData": {
+                "id": 3
+              }
+            }
+          ]
+        }
+      ],
+      "TxPDO": [
+        {
+          "index": "0x1A00",
+          "name": "Inputs axis 1",
+          "sm": 3,
+          "entries": [
+            {
+              "index": "0x6041",
+              "subIndex": "0",
+              "dType": "UINT",
+              "name": "Statusword",
+              "bitLength": 16,
+              "tableData": {
+                "id": 0
+              }
+            },
+            {
+              "index": "0x6064",
+              "subIndex": "0",
+              "dType": "DINT",
+              "name": "Position actual value",
+              "bitLength": 32,
+              "tableData": {
+                "id": 1
+              }
+            },
+            {
+              "index": "0x606C",
+              "subIndex": "0",
+              "dType": "DINT",
+              "name": "Velocity actual value",
+              "bitLength": 32,
+              "tableData": {
+                "id": 2
+              }
+            },
+            {
+              "index": "0x6077",
+              "subIndex": "0",
+              "dType": "INT",
+              "name": "Torque actual value",
+              "bitLength": 16,
+              "tableData": {
+                "id": 3
+              }
+            },
+            {
+              "index": "0x6061",
+              "subIndex": "0",
+              "dType": "SINT",
+              "name": "Modes of operation display",
+              "bitLength": 8,
+              "tableData": {
+                "id": 4
+              }
+            },
+            {
+              "index": "0x603F",
+              "subIndex": "0",
+              "dType": "UINT",
+              "name": "Error code",
+              "bitLength": 16,
+              "tableData": {
+                "id": 5
+              }
+            },
+            {
+              "index": "0x0000",
+              "subIndex": "0",
+              "dType": "",
+              "name": "",
+              "bitLength": 8,
+              "tableData": {
+                "id": 6
+              }
+            }
+          ]
+        },
+        {
+          "index": "0x1A10",
+          "name": "Inputs axis 2 and IO",
+          "sm": 3,
+          "entries": [
+            {
+              "index": "0x6841",
+              "subIndex": "0",
+              "dType": "UINT",
+              "name": "Statusword",
+              "bitLength": 16,
+              "tableData": {
+                "id": 0
+              }
+            },
+            {
+              "index": "0x6864",
+              "subIndex": "0",
+              "dType": "DINT",
+              "name": "Position actual value",
+              "bitLength": 32,
+              "tableData": {
+                "id": 1
+              }
+            },
+            {
+              "index": "0x60FD",
+              "subIndex": "0",
+              "dType": "UDINT",
+              "name": "Digital inputs",
+              "bitLength": 32,
+              "tableData": {
+                "id": 2
+              }
+            },
+            {
+              "index": "0x2001",
+              "subIndex": "1",
+              "dType": "BOOL",
+              "name": "Limit switch +",
+              "bitLength": 1,
+              "tableData": {
+                "id": 3
+              }
+            },
+            {
+              "index": "0x2001",
+              "subIndex": "2",
+              "dType": "BOOL",
+              "name": "Limit switch -",
+              "bitLength": 1,
+              "tableData": {
+                "id": 4
+              }
+            },
+            {
+              "index": "0x0000",
+              "subIndex": "0",
+              "dType": "",
+              "name": "",
+              "bitLength": 6,
+              "tableData": {
+                "id": 5
+              }
+            },
+            {
+              "index": "0x2002",
+              "subIndex": "0",
+              "dType": "REAL",
+              "name": "DC bus voltage",
+              "bitLength": 32,
+              "tableData": {
+                "id": 6
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

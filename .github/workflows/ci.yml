@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y autoconf automake libtool cmake xvfb python3-tk
+      - name: IgH EtherCAT master (userspace library only)
+        run: sudo bash scripts/build_igh_userlib.sh /opt/etherlab
+      - name: Python packages
+        run: pip install -r requirements-dev.txt
+      - name: Tests (unit, CLI, build + run on a fake master, GUI)
+        run: xvfb-run -a python -m pytest -v

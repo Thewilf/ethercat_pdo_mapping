@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EtherCATInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="1.6">
+  <Vendor>
+    <Id>#x00000ABC</Id>
+    <Name>Example Vendor</Name>
+  </Vendor>
+  <Descriptions>
+    <Groups><Group><Type>Gateway</Type><Name>Gateways</Name></Group></Groups>
+    <Devices>
+      <Device Physics="YY">
+        <Type ProductCode="#x00001001" RevisionNo="#x00000001">CanGateway</Type>
+        <Name LcId="1033">CanGateway</Name>
+        <GroupType>Gateway</GroupType>
+        <Fmmu>Outputs</Fmmu>
+        <Fmmu>Inputs</Fmmu>
+        <Sm MinSize="34" MaxSize="128" DefaultSize="128" StartAddress="#x1000" ControlByte="#x26" Enable="1">MBoxOut</Sm>
+        <Sm MinSize="34" MaxSize="128" DefaultSize="128" StartAddress="#x1080" ControlByte="#x22" Enable="1">MBoxIn</Sm>
+        <Sm StartAddress="#x1100" ControlByte="#x64" Enable="1">Outputs</Sm>
+        <Sm StartAddress="#x1180" ControlByte="#x20" Enable="1">Inputs</Sm>
+        <RxPdo Fixed="1" Mandatory="1" Sm="2">
+          <Index>#x1600</Index>
+          <Name>CAN TX</Name>
+          <Entry><Index>#x7000</Index><SubIndex>1</SubIndex><BitLen>32</BitLen><Name>TxCanId</Name><DataType>UDINT</DataType></Entry>
+          <Entry><Index>#x7000</Index><SubIndex>2</SubIndex><BitLen>8</BitLen><Name>TxDlc</Name><DataType>USINT</DataType></Entry>
+          <Entry><Index>#x7000</Index><SubIndex>3</SubIndex><BitLen>64</BitLen><Name>TxData</Name><DataType>ULINT</DataType></Entry>
+          <Entry><Index>#x7000</Index><SubIndex>4</SubIndex><BitLen>16</BitLen><Name>TxSeq</Name><DataType>UINT</DataType></Entry>
+        </RxPdo>
+        <TxPdo Fixed="1" Mandatory="1" Sm="3">
+          <Index>#x1A00</Index>
+          <Name>CAN RX</Name>
+          <Entry><Index>#x6000</Index><SubIndex>1</SubIndex><BitLen>32</BitLen><Name>RxCanId</Name><DataType>UDINT</DataType></Entry>
+          <Entry><Index>#x6000</Index><SubIndex>2</SubIndex><BitLen>8</BitLen><Name>RxDlc</Name><DataType>USINT</DataType></Entry>
+          <Entry><Index>#x6000</Index><SubIndex>3</SubIndex><BitLen>64</BitLen><Name>RxData</Name><DataType>ULINT</DataType></Entry>
+          <Entry><Index>#x6000</Index><SubIndex>4</SubIndex><BitLen>16</BitLen><Name>RxSeq</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x6000</Index><SubIndex>5</SubIndex><BitLen>16</BitLen><Name>ErrCount</Name><DataType>UINT</DataType></Entry>
+        </TxPdo>
+        <Mailbox DataLinkLayer="1"><CoE SdoInfo="1" PdoAssign="0" PdoConfig="0"/></Mailbox>
+      </Device>
+    </Devices>
+  </Descriptions>
+</EtherCATInfo>
