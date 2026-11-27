@@ -229,11 +229,16 @@ add_compile_options(-Wall -Wextra)
 
 # IgH EtherCAT master: ecrt.h + libethercat. Override with -DETHERLAB_DIR=/path
 set(ETHERLAB_DIR "{m['cfg']['ecat_dir']}" CACHE PATH "IgH EtherCAT master install prefix")
-find_path(ECRT_INCLUDE_DIR ecrt.h HINTS ${{ETHERLAB_DIR}}/include)
-find_library(ETHERCAT_LIBRARY ethercat HINTS ${{ETHERLAB_DIR}}/lib ${{ETHERLAB_DIR}}/lib64)
+# Look in ETHERLAB_DIR first, then in the system paths (/usr/local, /usr).
+find_path(ECRT_INCLUDE_DIR ecrt.h PATHS ${{ETHERLAB_DIR}}/include NO_DEFAULT_PATH)
+find_path(ECRT_INCLUDE_DIR ecrt.h)
+find_library(ETHERCAT_LIBRARY ethercat PATHS ${{ETHERLAB_DIR}}/lib ${{ETHERLAB_DIR}}/lib64 NO_DEFAULT_PATH)
+find_library(ETHERCAT_LIBRARY ethercat)
 if(NOT ECRT_INCLUDE_DIR OR NOT ETHERCAT_LIBRARY)
   message(FATAL_ERROR "IgH EtherCAT master not found. Set -DETHERLAB_DIR=<prefix with include/ecrt.h and lib/libethercat.so>")
 endif()
+message(STATUS "IgH EtherCAT master: ${{ECRT_INCLUDE_DIR}}/ecrt.h, ${{ETHERCAT_LIBRARY}}")
+get_filename_component(ETHERCAT_LIBRARY_DIR ${{ETHERCAT_LIBRARY}} DIRECTORY)
 
 find_package(Threads REQUIRED)
 
@@ -246,7 +251,7 @@ add_executable({prj}
 target_compile_definitions({prj} PRIVATE _GNU_SOURCE)
 target_include_directories({prj} PRIVATE ${{ECRT_INCLUDE_DIR}})
 target_link_libraries({prj} PRIVATE ${{ETHERCAT_LIBRARY}} Threads::Threads m)
-set_target_properties({prj} PROPERTIES BUILD_RPATH "${{ETHERLAB_DIR}}/lib")
+set_target_properties({prj} PROPERTIES BUILD_RPATH "${{ETHERCAT_LIBRARY_DIR}}")
 
 install(TARGETS {prj} DESTINATION bin)
 """
@@ -636,6 +641,7 @@ def gen_main_c(m: dict) -> str:
 #define RT_PRIORITY        {cfg['rt_prio']}
 #define CPU_AFFINITY       {cfg['cpu_affinity']}   /* -1 = do not pin */
 #define PRINT_INTERVAL_MS  {cfg['print_interval_ms']}
+#define THREAD_STACK_SIZE  (512 * 1024)
 
 static volatile sig_atomic_t run = 1;
 static int  quiet = 0;
@@ -752,8 +758,11 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }}
 
-    /* Real-time thread: SCHED_FIFO, optionally pinned to one CPU */
+    /* Real-time thread: SCHED_FIFO, optionally pinned to one CPU.
+     * Small stacks: with mlockall(MCL_FUTURE) every thread stack is locked in RAM,
+     * and the default 8 MB would exceed RLIMIT_MEMLOCK for normal users. */
     pthread_attr_init(&attr);
+    pthread_attr_setstacksize(&attr, THREAD_STACK_SIZE);
     pthread_attr_setinheritsched(&attr, PTHREAD_EXPLICIT_SCHED);
     pthread_attr_setschedpolicy(&attr, SCHED_FIFO);
     pthread_attr_setschedparam(&attr, &sp);
@@ -766,17 +775,23 @@ int main(int argc, char **argv)
     }}
 #endif
     int err = pthread_create(&rt_task, &attr, ecat_thread, NULL);
-    if (err == EPERM) {{
-        fprintf(stderr, "[MAIN] no permission for SCHED_FIFO, running without real-time priority\\n");
-        err = pthread_create(&rt_task, NULL, ecat_thread, NULL);
+    pthread_attr_destroy(&attr);
+    pthread_attr_init(&attr);                      /* plain attributes, same small stack */
+    pthread_attr_setstacksize(&attr, THREAD_STACK_SIZE);
+    if (err) {{
+        fprintf(stderr, "[MAIN] cannot start the SCHED_FIFO thread (%s): running WITHOUT real-time "
+                        "priority, start with sudo for real use\\n", strerror(err));
+        err = pthread_create(&rt_task, &attr, ecat_thread, NULL);
     }}
+    if (!err)
+        err = pthread_create(&out_task, &attr, print_thread, NULL);
     pthread_attr_destroy(&attr);
     if (err) {{
         fprintf(stderr, "[MAIN] pthread_create: %s\\n", strerror(err));
+        run = 0;
         ecat_system_release();
         return EXIT_FAILURE;
     }}
-    pthread_create(&out_task, NULL, print_thread, NULL);
 
     if (seconds > 0) {{
         for (int s = 0; s < seconds && run; ++s)

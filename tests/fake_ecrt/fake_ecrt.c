@@ -204,7 +204,11 @@ int ecrt_master_activate(ec_master_t *m)
     return m->domain.data ? 0 : -1;
 }
 
+#if ECRT_VER_MAJOR > 1 || (ECRT_VER_MAJOR == 1 && ECRT_VER_MINOR >= 6)
+uint8_t *ecrt_domain_data(const ec_domain_t *d) { return d->data; }
+#else
 uint8_t *ecrt_domain_data(ec_domain_t *d) { return d->data; }
+#endif
 size_t ecrt_domain_size(const ec_domain_t *d) { return d->size; }
 
 static int in_op(const ec_master_t *m)

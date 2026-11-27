@@ -168,7 +168,7 @@ The same runs in GitHub Actions on every push (`.github/workflows/ci.yml`).
   map them as padding or as the containing byte.
 - CoE PDO assignment/mapping is written to the slave as selected; slaves with fixed mapping
   must be given exactly their fixed PDOs (the mapper enforces this).
-- Tested against IgH master 1.5 (`ecrt.h` 1.5.10) and a simulated bus. Check on real
+- Tested against IgH master 1.5.10 and 1.6.8 and a simulated bus. Check on real
   hardware before relying on it in a machine.
 
 ## License
